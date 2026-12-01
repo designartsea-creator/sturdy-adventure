@@ -14,10 +14,17 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Restore Dependencies
-        run: dotnet restore WinUI3/MacMenuBar.csproj -r win-x64 -p:Platform=x64
-      - name: Publish Self-Contained EXE
-        run: dotnet publish WinUI3/MacMenuBar.csproj -c Release -r win-x64 -p:Platform=x64 --self-contained true -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -p:PublishTrimmed=false -p:GenerateAppxPackageOnBuild=false -o publish-output
+      - name: Find and Publish MacMenuBar
+        run: |
+          $csproj = Get-ChildItem -Recurse -Filter "MacMenuBar.csproj" | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $csproj -and (Test-Path "NovaDock-Kaynak.zip")) {
+            Expand-Archive -Path "NovaDock-Kaynak.zip" -DestinationPath "extracted" -Force
+            $csproj = Get-ChildItem -Path "extracted" -Recurse -Filter "MacMenuBar.csproj" | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $csproj) { throw "MacMenuBar.csproj bulunamadi!" }
+          Write-Host "Project: $csproj"
+          dotnet restore "$csproj" -r win-x64 -p:Platform=x64
+          dotnet publish "$csproj" -c Release -r win-x64 -p:Platform=x64 --self-contained true -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -p:PublishTrimmed=false -p:GenerateAppxPackageOnBuild=false -o publish-output
       - name: Upload MacMenuBar Artifact
         uses: actions/upload-artifact@v4
         with:
