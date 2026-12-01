@@ -1,0 +1,69 @@
+<Window
+    x:Class="MacMenuBar.DockWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tb="using:H.NotifyIcon"
+    Title="Nova Dock">
+
+    <!-- Yalnızca Dock kapsülü üzerinde Liquid Glass / DWM arka plan efekti -->
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <!-- Üstte 48px boşluk (Headroom): İkonlar 1.65x büyürken pencere sınırından kırpılmaz -->
+    <Grid x:Name="DockRootGrid" VerticalAlignment="Bottom" Padding="0,48,0,10">
+        <Border x:Name="DockCapsuleBorder"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                CornerRadius="18"
+                Padding="12,8"
+                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}">
+
+            <StackPanel x:Name="DockIconsPanel"
+                        Orientation="Horizontal"
+                        Spacing="12"
+                        PointerMoved="OnPointerMoved"
+                        PointerExited="OnPointerExited" />
+        </Border>
+
+        <!-- Sistem Tepsisi (System Tray) İkonu ve Tema Alt Menüsü -->
+        <tb:TaskbarIcon
+            x:Name="TrayIcon"
+            ToolTipText="Nova Dock (Aktif)"
+            ContextMenuMode="SecondWindow">
+            <tb:TaskbarIcon.IconSource>
+                <BitmapImage UriSource="ms-appx:///Assets/Square44x44Logo.png" />
+            </tb:TaskbarIcon.IconSource>
+            <tb:TaskbarIcon.ContextFlyout>
+                <MenuFlyout x:Name="TrayContextFlyout" ShouldConstrainToRootBounds="False">
+                    <MenuFlyoutItem Text="Dock'u Gizle / Göster" Click="ToggleDock_Click"/>
+                    <MenuFlyoutItem x:Name="StartupMenuItem" Text="Başlangıçta Çalıştır" Click="ToggleStartup_Click"/>
+
+                    <!-- Tema Alt Menüsü -->
+                    <MenuFlyoutSubItem Text="Tema">
+                        <RadioMenuFlyoutItem x:Name="ThemeDefaultItem"
+                                             Text="Sistem Varsayılanı"
+                                             GroupName="DockTheme"
+                                             Click="ThemeMenuItem_Click"
+                                             Tag="Default"/>
+                        <RadioMenuFlyoutItem x:Name="ThemeLightItem"
+                                             Text="Açık (Light)"
+                                             GroupName="DockTheme"
+                                             Click="ThemeMenuItem_Click"
+                                             Tag="Light"/>
+                        <RadioMenuFlyoutItem x:Name="ThemeDarkItem"
+                                             Text="Koyu (Dark)"
+                                             GroupName="DockTheme"
+                                             Click="ThemeMenuItem_Click"
+                                             Tag="Dark"/>
+                    </MenuFlyoutSubItem>
+
+                    <MenuFlyoutSeparator/>
+                    <MenuFlyoutItem Text="Çıkış" Click="ExitApp_Click"/>
+                </MenuFlyout>
+            </tb:TaskbarIcon.ContextFlyout>
+        </tb:TaskbarIcon>
+    </Grid>
+</Window>

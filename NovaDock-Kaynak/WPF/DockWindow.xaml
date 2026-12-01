@@ -1,0 +1,28 @@
+<Window x:Class="NovaDock.Wpf.DockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nova Dock"
+        Width="640"
+        Height="92"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Loaded="Window_Loaded">
+
+    <Border VerticalAlignment="Bottom"
+            HorizontalAlignment="Center"
+            CornerRadius="18"
+            Padding="14,10"
+            Background="#B3F8FAFC"
+            BorderBrush="#44FFFFFF"
+            BorderThickness="1">
+        <StackPanel x:Name="DockPanel" Orientation="Horizontal">
+            <Button Content="Finder" Width="44" Height="44" Margin="0,0,10,0"/>
+            <Button Content="VS Code" Width="44" Height="44" Margin="0,0,10,0"/>
+            <Button Content="Not" Width="44" Height="44" Margin="0,0,10,0"/>
+            <Button Content="Term" Width="44" Height="44"/>
+        </StackPanel>
+    </Border>
+</Window>
